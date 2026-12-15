@@ -39,8 +39,10 @@ def removeUnfittingFromAdjacentTiles(ansBoard,row,column):
             for char in unfitting[ii]:
                 if char in currentTile.possible:
                     currentTile.possible.remove(char)
+            # if only one possible option for tile, make that tiles current value
             if len(currentTile.possible) == 1 and currentTile.current == '.':
                 currentTile.current = currentTile.possible[0]
+                # check all adjacent tiles after changing
                 ansBoard = removeUnfittingFromAdjacentTiles(ansBoard,cardinals[ii][0],cardinals[ii][1])
         except:
             continue
